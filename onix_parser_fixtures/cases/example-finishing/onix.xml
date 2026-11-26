@@ -80,6 +80,8 @@
           <Tax>
             <TaxType>01</TaxType>
             <TaxRatePercent>5</TaxRatePercent>
+            <TaxableAmount>57.13</TaxableAmount>
+            <TaxAmount>2.86</TaxAmount>
           </Tax>
           <CurrencyCode>PLN</CurrencyCode>
         </Price>

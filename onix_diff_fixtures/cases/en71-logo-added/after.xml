@@ -420,6 +420,8 @@
           <Tax>
             <TaxType>01</TaxType>
             <TaxRatePercent>23</TaxRatePercent>
+            <TaxableAmount>52.84</TaxableAmount>
+            <TaxAmount>12.15</TaxAmount>
           </Tax>
           <CurrencyCode>PLN</CurrencyCode>
           <PrintedOnProduct>01</PrintedOnProduct>

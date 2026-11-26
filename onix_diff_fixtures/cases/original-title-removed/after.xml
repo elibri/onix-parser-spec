@@ -474,6 +474,8 @@
           <Tax>
             <TaxType>01</TaxType>
             <TaxRatePercent>5</TaxRatePercent>
+            <TaxableAmount>66.66</TaxableAmount>
+            <TaxAmount>3.33</TaxAmount>
           </Tax>
           <CurrencyCode>PLN</CurrencyCode>
           <PrintedOnProduct>02</PrintedOnProduct>
