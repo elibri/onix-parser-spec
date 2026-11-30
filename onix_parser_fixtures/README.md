@@ -77,7 +77,7 @@ namespace `http://ns.editeur.org/onix/3.1/reference`, without Elibri extensions.
   namespace, the same record without indentation and with escaped HTML, elements
   the parser does not know, and a message without products.
 
-Five cases differ from another case only in the form of the ONIX and parse the
+Six cases differ from another case only in the form of the ONIX and parse the
 same. Four of them have a `PartNumber` in a product-level element (`01`), where
 the ONIX guide wants it, instead of the collection-level element (`02`), where
 Elibri writes it next to the name of the series or cycle:
@@ -93,6 +93,10 @@ Elibri writes it next to the name of the series or cycle:
 
 The fifth, `alternative-format-relation-code`, is `preorder-book` with
 `ProductRelationCode` `06` instead of `24`.
+
+The sixth, `example-mobi-as-e116`, is `example-ebook-with-files` with the mobi
+file marked with `E116` (Amazon Kindle), the code ONIX means for it, instead of
+the `E127` (Mobipocket) that Elibri sends today. Both are reported as `E116`.
 
 Three more cases have a number in the product's title and several places it
 could count in: `part-in-product-title-with-cycle-and-two-series`,
@@ -201,11 +205,11 @@ All paths under `DescriptiveDetail`.
 | `onix_product_form` | `ProductForm` as sent |
 | `product_form` | `ProductForm`, but every form starting with `B` (BB, BC, ...) becomes `BA` (printed book) |
 | `product_form_name` | name of `product_form` (ProductFormCode) |
-| `product_form_details` | every `ProductFormDetail` (binding, finishing, file formats) |
+| `product_form_details` | every `ProductFormDetail` (binding, finishing, file formats). A mobi file has two codes: `E116` (Amazon Kindle), the code ONIX means for it, and `E127` (Mobipocket), which Elibri sends today. `E127` is written `E116`, so both give the same result - cases `example-epub-details` (`E127` sent) and `example-mobi-as-e116` (`E116` sent) |
 | `cover_type` | for `B*` forms, from the form and the binding detail (table below); otherwise `null` |
 | `finishings` / `finishing_names` / `finishing_name_descriptions` | for `B*` forms: the `ProductFormDetail` codes that are in list Finishing, their names and their Polish descriptions |
 | `product_packaging` / `product_packaging_name` / `product_packaging_name_description` | `ProductPackaging`, its name and its Polish description (list ProductPackaging) |
-| `digital_formats` | only when `product_form` is `EA`: names (ProductFormDetail) of the `ProductFormDetail` codes, with `MOBIPOCKET` written `MOBI`, e.g. `["EPUB","MOBI"]` |
+| `digital_formats` | only when `product_form` is `EA`: names (ProductFormDetail) of the codes in `product_form_details`, with `AMAZON_KINDLE` (`E116`, a mobi file) written `MOBI`, e.g. `["EPUB","MOBI"]` |
 | `technical_protections` | names (EpubTechnicalProtection) of every `EpubTechnicalProtection` |
 | `epub_license` | `EpubLicense`: `{name: EpubLicenseName, link: EpubLicenseExpression/EpubLicenseExpressionLink}`, or `null` |
 
@@ -349,7 +353,7 @@ Only a `TextContent` with `ContentAudience` `00` is read. Each is an object: `id
 | `supporting_resources` | every `SupportingResource` except the front covers (content type `01`) and the excerpts listed in `excerpt_infos`: `id`, `datestamp`; `content_type` (`ResourceContentType`), `mode` (`ResourceMode`) and their names; from its first `ResourceVersion`: `form` (`ResourceForm`), `form_name`, `link` (`ResourceLink`), `md5` / `file_size` (`FeatureValue` of the `ResourceVersionFeature` of type `06` / `07`) |
 | `front_cover` | the first `SupportingResource` with content type `01`, or `null`: `id`, `datestamp`; from its first `ResourceVersion`: `link` (`ResourceLink`), `md5` / `file_size` (`FeatureValue` of the `ResourceVersionFeature` of type `06` / `07`) |
 | `preview_exists` | a resource with content type `16` exists |
-| `excerpt_infos` | only when `product_form` is `EA` or `AJ`: one entry per `ResourceVersion` of every resource with content type `15`: `id` (5th `/`-separated part of `ResourceLink`, e.g. `https://www.elibri.com.pl/excerpt/366213/…` → 366213; `null` when that part is not a number, as in a link to another server - case `excerpt-link-without-id`), `file_type` (text after the last `.` of the link + `_excerpt`), `file_size` / `md5` (`FeatureValue` of the `ResourceVersionFeature` of type `07` / `06`), `link` (`ResourceLink`), `updated_at` (`Date` of the `ContentDate` with role `17`) |
+| `excerpt_infos` | only when `product_form` is `EA` or `AJ`: one entry per `ResourceVersion` of every resource with content type `15`: `id` (5th `/`-separated part of `ResourceLink`, e.g. `https://www.elibri.com.pl/excerpt/366213/…` → 366213; `null` when that part is not a number, as in a link to another server - case `excerpt-link-without-id`), `file_type` (text after the last `.` of the link + `_excerpt`), `file_size` / `md5` (`FeatureValue` of the `ResourceVersionFeature` of type `07` / `06`), `link` (`ResourceLink`), `updated_at` (`Date` of the `ContentDate` with role `17`). The file format in the `ResourceVersionFeature` of type `01` is not read, so a mobi excerpt marked `E116` or `E127` gives the same entry |
 
 ### Publishing
 
@@ -449,6 +453,7 @@ exists in both, these are the differences:
 | spaces around keywords (`"przebudzenie "`) and heading texts | kept | stripped | `printed-book`, `puzzle` … |
 | alternative names of a `CorporateName` subject | lost | read | `names-as-subject` |
 | identifiers of related products | added to the product's `proprietary_identifiers` | ignored (direct children only) | `example-related-products`, `preorder-book` … |
+| mobi file in `ProductFormDetail`: `E127` (Mobipocket) or `E116` (Amazon Kindle) | the code as sent in `product_form_details`; `MOBI` in `digital_formats` only for `E127` | `E116` and `MOBI` for both | `example-epub-details`, `ebook`, `example-mobi-as-e116` … |
 | excerpt link whose fifth part is not a number (a file kept on another server) | that part as `id`, whatever it is | `id` null | `excerpt-link-without-id` |
 | master file in a ZIP | `file_type` null (`==` instead of `=`) | `mp3_in_zip` | `audiobook` … |
 | `PartNumber` of a cycle in the level `01` element | `collection_part` null | `collection_part_number` as if it were in level `02` | `cycle-part-in-product-level-element` |

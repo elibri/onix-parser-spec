@@ -66,11 +66,13 @@ cases change only a contributor's ISNI or VIAF while the name stays the same.
 into AI (`UnnamedPersons` `09`) and back: the same contributor (same `id`) loses or
 gains its name parts, while `from_language` stays. Some cases show cascades (renaming the
 publisher changes three fields; changing the author's name in one edition breaks
-the facsimile relation to the other one). Nine cases report no change at all;
+the facsimile relation to the other one). Ten cases report no change at all;
 in three of them (`no-change-series-part-in-product-level-element`,
 `no-change-series-part-in-product-title`,
 `no-change-cycle-part-in-product-level-element`) the 'after' file has a volume
-number in another title element, which the parser reads the same.
+number in another title element, which the parser reads the same, and in
+`no-change-mobi-as-e116` it marks the mobi file with `E116` (Amazon Kindle)
+instead of `E127` (Mobipocket), and the parser reads both as `E116`.
 
 Five cases change several sections in one edit, as a publisher does in one
 session: `preorder-published-with-final-data`, `ebook-metadata-refreshed`,

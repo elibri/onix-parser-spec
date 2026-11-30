@@ -86,6 +86,10 @@
       "const_name": "PDF",
       "name": "PDF"
     },
+    "E116": {
+      "const_name": "AMAZON_KINDLE",
+      "name": "Amazon Kindle"
+    },
     "E127": {
       "const_name": "MOBIPOCKET",
       "name": "Mobipocket"

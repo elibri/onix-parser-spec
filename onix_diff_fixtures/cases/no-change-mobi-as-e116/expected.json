@@ -1,0 +1,10 @@
+{
+  "id": "no-change-mobi-as-e116",
+  "title": "Mobi marked with E116 instead of E127",
+  "description": "In the 'after' file the mobi file has the code E116 (Amazon Kindle) instead of E127 (Mobipocket), in ProductFormDetail and in the file format of the mobi excerpt. It is the same format of the same e-book, so no change is reported.",
+  "product": {
+    "kind": "ebook",
+    "record_reference": "260e49e9df9407937371"
+  },
+  "changes": []
+}

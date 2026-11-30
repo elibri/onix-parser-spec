@@ -49,7 +49,7 @@ What kind of product this is.
 | `onix_product_form` | Form code exactly as sent, e.g. `BB` hardback, `BC` paperback, `EA` e-book, `AJ` audiobook. | text | `"BA"` |
 | `product_form` | The form with every printed book unified as `BA`. | text | `"BA"` |
 | `product_form_name` | Name of `product_form`. | text | `"BOOK"` |
-| `product_form_details` | All detail codes: binding, finishing and file formats. | list | `["E101", "E127"]` |
+| `product_form_details` | All detail codes: binding, finishing and file formats. A mobi file is always `E116`. | list | `["E101", "E116"]` |
 | `cover_type` | Binding of a printed book, in Polish. | text | `"twarda"` |
 | `finishings` | Finishing codes of a printed book, such as foil or a ribbon marker. | list | `["B419", "B506"]` |
 | `finishing_names` | Names of `finishings`. | list | `["DECORATED_PAGE_EDGES", "RIBBON_MARKER"]` |

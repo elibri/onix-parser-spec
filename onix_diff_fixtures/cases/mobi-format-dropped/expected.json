@@ -1,7 +1,7 @@
 {
   "id": "mobi-format-dropped",
   "title": "MOBI format dropped",
-  "description": "The e-book is no longer offered as MOBI: the MOBI master file and MOBI excerpt are removed, only EPUB remains.",
+  "description": "The e-book is no longer offered as MOBI: the MOBI master file and MOBI excerpt are removed, only EPUB remains. The record marked mobi with E127, which is reported as E116: that is the code removed from product_form_details.",
   "product": {
     "kind": "ebook",
     "record_reference": "260e49e9df9407937371"
@@ -9,7 +9,7 @@
   "changes": [
     {
       "type": "product_form_details.removed",
-      "before": "E127"
+      "before": "E116"
     },
     {
       "type": "digital_formats.removed",

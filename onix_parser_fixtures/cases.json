@@ -900,5 +900,13 @@
       "kind": "record",
       "product": "ebook"
     }
+  },
+  {
+    "id": "example-mobi-as-e116",
+    "title": "Mobi marked with E116 instead of E127",
+    "source": {
+      "kind": "example",
+      "example": "pl_onix_ebook_with_files_example"
+    }
   }
 ]

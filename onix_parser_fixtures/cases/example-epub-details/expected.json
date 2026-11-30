@@ -1,7 +1,7 @@
 {
   "id": "example-epub-details",
   "title": "E-book formats and protection",
-  "description": "An e-book in EPUB and MOBI (ProductFormDetail E101, E127) protected by a watermark (EpubTechnicalProtection 02).",
+  "description": "An e-book in EPUB and MOBI (ProductFormDetail E101, E127) protected by a watermark (EpubTechnicalProtection 02). The mobi code E127 is reported as E116.",
   "source": {
     "kind": "example",
     "example": "pl_onix_epub_details_example",
@@ -32,7 +32,7 @@
         "product_form_name": "EBOOK",
         "product_form_details": [
           "E101",
-          "E127"
+          "E116"
         ],
         "cover_type": null,
         "finishings": [],

@@ -1437,5 +1437,10 @@
     "id": "no-change-cycle-part-in-product-level-element",
     "title": "Cycle part number moved to the product-level element",
     "expected_change_types": []
+  },
+  {
+    "id": "no-change-mobi-as-e116",
+    "title": "Mobi marked with E116 instead of E127",
+    "expected_change_types": []
   }
 ]
